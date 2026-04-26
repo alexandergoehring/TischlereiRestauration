@@ -22,7 +22,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; font-size: 16px; }
+  html { scroll-behavior: smooth; font-size: 18px; }
   body {
     font-family: Georgia, 'Times New Roman', serif;
     background: var(--cream);
@@ -72,7 +72,7 @@
   /* ── HERO ───────────────────────────────── */
   .hero {
     margin-top: 66px;
-    background: var(--wood-dark);
+    background: url('bilder/werkstatt-bg.png') center center / cover no-repeat;
     min-height: 580px;
     display: flex; align-items: center; justify-content: center;
     flex-direction: column; text-align: center;
@@ -81,13 +81,12 @@
   .hero::before {
     content: '';
     position: absolute; inset: 0;
-    background:
-      repeating-linear-gradient(95deg,
-        rgba(255,255,255,0.022) 0, rgba(255,255,255,0.022) 1px,
-        transparent 1px, transparent 42px),
-      repeating-linear-gradient(175deg,
-        rgba(255,255,255,0.012) 0, rgba(255,255,255,0.012) 1px,
-        transparent 1px, transparent 120px);
+    background: linear-gradient(
+      to bottom,
+      rgba(20, 10, 3, 0.72) 0%,
+      rgba(20, 10, 3, 0.60) 50%,
+      rgba(20, 10, 3, 0.78) 100%
+    );
   }
   .hero > * { position: relative; z-index: 1; }
   .hero-badge {
@@ -97,7 +96,7 @@
     padding: 0.4rem 1.3rem; margin-bottom: 2rem; display: inline-block;
   }
   .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.4rem); color: #fff; font-weight: normal;
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem); color: #fff; font-weight: normal;
     letter-spacing: 0.03em; margin-bottom: 0.5rem; line-height: 1.2;
   }
   .hero h1 em { color: var(--wood-light); font-style: normal; }
@@ -121,14 +120,14 @@
 
   /* ── SECTIONS ───────────────────────────── */
   section { padding: 5.5rem 2rem; }
-  .section-inner { max-width: 1020px; margin: 0 auto; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
   .section-label {
     font-family: Arial, sans-serif; font-size: 0.68rem;
     letter-spacing: 0.26em; text-transform: uppercase;
     color: var(--gold); margin-bottom: 0.6rem;
   }
   .section-title {
-    font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: normal;
+    font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: normal;
     color: var(--wood-dark); margin-bottom: 1.4rem; line-height: 1.25;
   }
   .section-divider { width: 48px; height: 2px; background: var(--gold); margin-bottom: 2.5rem; }
@@ -228,6 +227,24 @@
     color: var(--gold-light);
   }
   .galerie-item.hidden { display: none; }
+  .galerie-more {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1.5rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap; gap: 0.75rem;
+  }
+  .galerie-count {
+    font-family: Arial, sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.1em; color: var(--text-light);
+  }
+  .galerie-more-btn {
+    font-family: Arial, sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 0.55rem 1.6rem; border: 1px solid var(--gold);
+    background: transparent; color: var(--gold);
+    cursor: pointer; transition: all .2s;
+  }
+  .galerie-more-btn:hover { background: var(--gold); color: var(--wood-dark); }
 
   /* ── LIGHTBOX ───────────────────────────── */
   #lightbox {
@@ -280,13 +297,11 @@
   #portrait .section-label { color: var(--gold); }
   #portrait .section-divider { background: var(--gold); }
   .portrait-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 3.5rem; align-items: start; }
-  .portrait-img-box {
-    background: rgba(255,255,255,0.04); border: 1px solid rgba(192,146,78,0.2);
-    aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center;
-    color: var(--wood-light); font-family: Arial, sans-serif; font-size: 0.78rem;
-    text-align: center; padding: 1rem; flex-direction: column; gap: 0.5rem;
+  .portrait-img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top;
+    border: 1px solid rgba(192,146,78,0.2);
+    display: block;
   }
-  .portrait-img-box span { font-size: 2.2rem; opacity: 0.35; }
   .portrait-intro { color: rgba(192,146,78,0.82); margin-bottom: 2rem; font-size: 1rem; line-height: 1.85; }
   .timeline { margin-top: 0.5rem; }
   .timeline-item { display: flex; gap: 1.5rem; margin-bottom: 1.8rem; }
@@ -406,16 +421,16 @@
         <div class="section-label">Über uns</div>
         <h2 class="section-title">Holz als Basis – Geschichten als Werk</h2>
         <div class="section-divider"></div>
-        <p>Möbel aus unserer Werkstatt werden von engagierten und hochqualifizierten Handwerkern entworfen und hergestellt, um für Sie außergewöhnlich zeitlose Einzelstücke zu schaffen.</p>
+        <p>Jedes Möbelstück wird vom Meister persönlich entworfen und gefertigt – mit Leidenschaft, Erfahrung und dem Anspruch, für Sie außergewöhnlich zeitlose Einzelstücke zu schaffen.</p>
         <p>Hier kommen auch alte Handwerkstechniken zur Anwendung. Diese ermöglichen es, Ererbtes oder Erworbenes fachgerecht zu restaurieren – so wird die eigene magische Aura erhalten oder wiederhergestellt.</p>
-        <p>Eigene kreative Entwürfe werden in unserer Werkstatt umgesetzt und es entstehen Werke aus Holz, die jeder Umgebung eine besondere Atmosphäre und Außergewöhnlichkeit verleihen.</p>
-        <p>Radikal moderne, innovative Formen sind ebenfalls fester Bestandteil unseres Metiers. Holz war in der Vergangenheit und bleibt auch in der Zukunft ein sehr essenzieller, natürlicher Werkstoff – die Basis unserer Arbeit, auf der wir neue Geschichten schreiben.</p>
+        <p>Eigene kreative Entwürfe entstehen in meiner Werkstatt als Werke aus Holz, die jeder Umgebung eine besondere Atmosphäre und Außergewöhnlichkeit verleihen.</p>
+        <p>Radikal moderne, innovative Formen sind ebenfalls fester Bestandteil meines Metiers. Holz war in der Vergangenheit und bleibt auch in der Zukunft ein sehr essenzieller, natürlicher Werkstoff – die Basis meiner Arbeit, auf der ich neue Geschichten schreibe.</p>
       </div>
       <div class="fade-in">
         <div class="ueber-card">
           <h3>Unser Anspruch</h3>
-          <p>Jedes Stück, das unsere Werkstatt verlässt, ist ein Unikat – handgefertigt mit den Techniken vergangener Generationen und dem Blick für zeitgemäße Gestaltung.</p>
-          <p>Von der Restauration wertvoller Erbstücke bis zum modernen Designmöbel: Holz ist unser Material, Handwerk unsere Sprache.</p>
+          <p>Jedes Stück, das meine Werkstatt verlässt, ist ein Unikat – handgefertigt mit den Techniken vergangener Generationen und dem Blick für zeitgemäße Gestaltung.</p>
+          <p>Von der Restauration wertvoller Erbstücke bis zum modernen Designmöbel: Holz ist mein Material, Handwerk meine Sprache.</p>
           <div class="badge-row">
             <div class="badge">Meisterbetrieb</div>
             <div class="badge">Geprüfter Restaurator</div>
@@ -779,6 +794,11 @@
       </div>
 
     </div><!-- /galerie-grid -->
+
+    <div class="galerie-more" id="galerie-more">
+      <span class="galerie-count" id="galerie-count"></span>
+      <button class="galerie-more-btn" id="galerie-more-btn"></button>
+    </div>
   </div>
 </section>
 
@@ -790,10 +810,7 @@
     <div class="section-divider"></div>
     <div class="portrait-grid">
       <div class="fade-in">
-        <div class="portrait-img-box">
-          <span>👤</span>
-          Foto des<br>Meisters
-        </div>
+        <img src="bilder/Johannes_Mueller_1890.png" alt="Johannes Müller" class="portrait-img">
       </div>
       <div class="fade-in">
         <p class="portrait-intro">
@@ -882,7 +899,7 @@
 
 <!-- ── FOOTER ────────────────────────────────────────────── -->
 <footer>
-  <p>&copy; 2025 &nbsp;·&nbsp; Tischlerei &amp; Restauration Johannes Müller &nbsp;·&nbsp; Meisterbetrieb &nbsp;·&nbsp; Gewerbepark 12 &nbsp;·&nbsp; 96528 Frankenblick</p>
+  <p>&copy; 2026 &nbsp;·&nbsp; Tischlerei &amp; Restauration Johannes Müller &nbsp;·&nbsp; Meisterbetrieb &nbsp;·&nbsp; Gewerbepark 12 &nbsp;·&nbsp; 96528 Frankenblick</p>
   <p style="margin-top:0.5rem;">
     <a href="mailto:tischlerei.restauration@gmail.com">tischlerei.restauration@gmail.com</a>
     &nbsp;·&nbsp;
@@ -922,20 +939,58 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-/* Gallery filter */
+/* Gallery filter + load-more */
 const filterBtns = document.querySelectorAll('.filter-btn');
 const items = document.querySelectorAll('.galerie-item');
+const moreWrap = document.getElementById('galerie-more');
+const moreBtn  = document.getElementById('galerie-more-btn');
+const countEl  = document.getElementById('galerie-count');
+const INITIAL  = 12;
+let expanded   = false;
+let activeFilter = 'alle';
+
+function applyDisplay() {
+  let shown = 0;
+  items.forEach(item => {
+    const matches = activeFilter === 'alle' || item.dataset.kat === activeFilter;
+    if (matches && (expanded || shown < INITIAL)) {
+      item.classList.remove('hidden');
+      shown++;
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+  const total = Array.from(items).filter(
+    item => activeFilter === 'alle' || item.dataset.kat === activeFilter
+  ).length;
+  countEl.textContent = shown + ' von ' + total + ' Fotos';
+  if (total <= INITIAL) {
+    moreWrap.style.display = 'none';
+  } else {
+    moreWrap.style.display = 'flex';
+    moreBtn.textContent = expanded
+      ? 'Weniger anzeigen ↑'
+      : 'Weitere ' + (total - INITIAL) + ' Fotos laden ↓';
+  }
+  updateLightboxItems();
+}
+
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     filterBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    const f = btn.dataset.filter;
-    items.forEach(item => {
-      item.classList.toggle('hidden', f !== 'alle' && item.dataset.kat !== f);
-    });
-    updateLightboxItems();
+    activeFilter = btn.dataset.filter;
+    expanded = false;
+    applyDisplay();
   });
 });
+
+moreBtn.addEventListener('click', () => {
+  expanded = !expanded;
+  applyDisplay();
+});
+
+applyDisplay();
 
 /* Lightbox */
 const lb = document.getElementById('lightbox');
